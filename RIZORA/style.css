@@ -1,0 +1,430 @@
+/* ============================================
+   RIZORA — Pricelist
+   Tokens
+   ============================================ */
+:root {
+  --bg: #120a1f;
+  --bg-elev: #1b1130;
+  --bg-elev-2: #221639;
+  --accent: #ff6a2e;
+  --accent-2: #ffb27a;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --text: #f5f2fa;
+  --text-muted: #9a8db8;
+  --text-faint: #6c5f8a;
+
+  --font-display: "Anton", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --radius: 14px;
+  --wrap: 960px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* subtle grain so the flat dark bg doesn't feel like a template */
+.noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(255, 106, 46, 0.08),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 85% 75%,
+      rgba(255, 106, 46, 0.06),
+      transparent 45%
+    );
+}
+
+.wrap {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease,
+    border-color 0.15s ease;
+  white-space: nowrap;
+}
+.btn:hover {
+  transform: translateY(-1px);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+.btn--ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent-2);
+}
+
+.btn--solid {
+  background: linear-gradient(135deg, var(--accent), #e8481c);
+  color: #180b04;
+  box-shadow: 0 8px 24px -8px rgba(255, 106, 46, 0.6);
+}
+.btn--solid:hover {
+  box-shadow: 0 10px 28px -6px rgba(255, 106, 46, 0.75);
+}
+
+.btn--row {
+  font-size: 13px;
+  padding: 8px 16px;
+  background: var(--bg-elev-2);
+  border-color: var(--line);
+  color: var(--text);
+}
+.btn--row:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #180b04;
+}
+
+/* ============================================
+   Topbar
+   ============================================ */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(18, 10, 31, 0.75);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+.logo {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+  font-size: 20px;
+  color: var(--text);
+}
+.logo--sm {
+  font-size: 17px;
+}
+
+/* ============================================
+   Hero
+   ============================================ */
+.hero {
+  position: relative;
+  padding: 76px 0 48px;
+  overflow: hidden;
+}
+.hero__ghost {
+  position: absolute;
+  top: -38px;
+  left: 0;
+  right: 0;
+  font-family: var(--font-display);
+  font-size: clamp(64px, 14vw, 168px);
+  color: rgba(255, 255, 255, 0.035);
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  z-index: 0;
+  user-select: none;
+}
+.hero__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--accent-2);
+  margin: 0 0 14px;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 11vw, 108px);
+  line-height: 0.92;
+  margin: 0;
+  color: var(--accent);
+  text-shadow: 0 0 44px rgba(255, 106, 46, 0.35);
+}
+
+.hero__sub {
+  max-width: 520px;
+  margin: 18px 0 0;
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.hero__strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 32px;
+}
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+
+/* ============================================
+   Catalog
+   ============================================ */
+.catalog {
+  padding: 32px 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.product {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6px 1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+.product--flip {
+  grid-template-columns: 1fr 6px;
+}
+.product--flip .product__bar {
+  order: 2;
+}
+.product--flip .product__body {
+  order: 1;
+}
+
+.product__bar {
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  border-radius: 6px;
+  min-height: 100%;
+}
+
+.product__body {
+  min-width: 0;
+}
+
+.product__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.product__name {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3.4vw, 30px);
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+.product__desc {
+  color: var(--text-faint);
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+.product__rule {
+  height: 2px;
+  width: 64px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  margin-bottom: 20px;
+}
+
+.plans {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.plan-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.plan-row:last-child {
+  border-bottom: none;
+}
+.plan-row:hover {
+  background: var(--bg-elev-2);
+}
+
+.plan-row__label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+.plan-row__right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.plan-row__price {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--accent-2);
+  min-width: 64px;
+  text-align: right;
+}
+
+/* ============================================
+   Note strip
+   ============================================ */
+.note {
+  margin-top: 20px;
+  padding: 20px 24px 20px 22px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.note__bar {
+  width: 3px;
+  flex: none;
+  border-radius: 3px;
+  background: var(--line-strong);
+  align-self: stretch;
+}
+.note p {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.note strong {
+  color: var(--text-muted);
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+.footer {
+  margin-top: 56px;
+  border-top: 1px solid var(--line);
+  padding: 32px 0 44px;
+}
+.footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.footer__tag {
+  margin: 4px 0 0;
+  color: var(--text-faint);
+  font-size: 13px;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 640px) {
+  .hero {
+    padding: 56px 0 32px;
+  }
+  .product {
+    grid-template-columns: 4px 1fr;
+    gap: 16px;
+  }
+  .product--flip {
+    grid-template-columns: 1fr 4px;
+  }
+  .plan-row {
+    padding: 14px 16px;
+  }
+  .plan-row__label {
+    font-size: 14px;
+  }
+  .btn--row {
+    display: none;
+  } /* keep rows compact on phones; whole row is tappable via footer CTA */
+  .plan-row {
+    cursor: pointer;
+  }
+}
+
+/* respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn {
+    transition: none;
+  }
+}
